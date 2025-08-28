@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bedrock AI Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen flex items-center justify-center font-sans">
+
+  <div class="w-full max-w-3xl bg-white/80 backdrop-blur-xl shadow-2xl rounded-3xl p-10 border border-gray-200">
+    
+    <!-- Title -->
+    <h1 class="text-4xl font-extrabold text-center mb-8 bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">
+      🤖 Bedrock AI Assistant
+    </h1>
+
+    <!-- Input Box -->
+    <form method="post" class="flex mb-8 shadow-lg rounded-2xl overflow-hidden border border-gray-200">
+      <input 
+        type="text" 
+        name="user_input" 
+        placeholder="Type your question here..." 
+        class="flex-1 px-5 py-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 text-lg" 
+        required
+      >
+      <button 
+        type="submit" 
+        class="px-8 py-4 bg-gradient-to-r from-indigo-500 to-blue-500 text-white font-semibold hover:opacity-90 transition">
+        Send
+      </button>
+    </form>
+
+    <!-- Chat Section -->
+    <div class="space-y-6 max-h-[500px] overflow-y-auto pr-2">
+      {% if user_input %}
+        <!-- User Message -->
+        <div class="flex justify-end">
+          <div class="bg-gradient-to-r from-blue-100 to-indigo-100 text-gray-800 px-5 py-4 rounded-2xl max-w-lg shadow">
+            <span class="font-semibold text-blue-600">You:</span> {{ user_input }}
+          </div>
+        </div>
+
+        <!-- AI Response -->
+        <div class="flex justify-start">
+          <div class="bg-white border border-gray-200 text-gray-700 px-5 py-4 rounded-2xl max-w-lg shadow">
+            <span class="font-semibold text-indigo-600">AI:</span> {{ response }}
+          </div>
+        </div>
+      {% else %}
+        <p class="text-center text-gray-500 italic">💡 Ask me anything and let’s get started!</p>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>
