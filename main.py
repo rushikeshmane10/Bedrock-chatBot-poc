@@ -38,7 +38,7 @@ bedrock_runtime = boto3.client(
 
 llm = Bedrock(
     client=bedrock_runtime,
-    model_id="meta.llama3-8b-instruct-v1:0"
+    model_id="amazon.titan-text-lite-v1"
 )
 
 @app.route("/", methods=["GET", "POST"])
